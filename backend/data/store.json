@@ -1,0 +1,1894 @@
+{
+  "roles": [
+    {
+      "key": "admin",
+      "name": "Administrator",
+      "description": "Akses penuh ke Backoffice, menu, meja, pengguna, transaksi, laporan, dan modul operasional.",
+      "permissions": [
+        "dashboard.view",
+        "menu.manage",
+        "categories.manage",
+        "tables.manage",
+        "users.manage",
+        "transactions.view",
+        "reports.export",
+        "orders.manage",
+        "kitchen.manage"
+      ]
+    },
+    {
+      "key": "waiter",
+      "name": "Pelayan / Kasir",
+      "description": "Mengelola pesanan masuk QR, input pesanan walk-in POS, antar makanan, dan konfirmasi selesai.",
+      "permissions": [
+        "orders.view",
+        "orders.create_pos",
+        "orders.assign",
+        "orders.deliver",
+        "orders.complete",
+        "tables.view"
+      ]
+    },
+    {
+      "key": "kitchen",
+      "name": "Staf Dapur",
+      "description": "Menerima tiket KDS realtime, memulai persiapan, dan menandai pesanan siap disajikan.",
+      "permissions": [
+        "kitchen.view",
+        "kitchen.process",
+        "kitchen.ready"
+      ]
+    }
+  ],
+  "users": [
+    {
+      "id": "usr-admin",
+      "name": "Raka Pratama",
+      "email": "admin@kalarasa.id",
+      "role": "admin",
+      "isActive": true,
+      "passwordHash": "08f43a66160679506f7656f0cacad4a2:7561af54b4215a363f8a243582dd7e94c499b3ad614bff1d381f472787c78b98f0debf46e44a5f98c40844a88dc0dc0d5e1eb407ed31498b44710c526798528f",
+      "createdAt": "2026-10-01T12:00:00.000Z"
+    },
+    {
+      "id": "usr-waiter-1",
+      "name": "Nadia Kusuma",
+      "email": "waiter@kalarasa.id",
+      "role": "waiter",
+      "isActive": true,
+      "passwordHash": "a6eecf964f2940cdb36e444748aadc15:d86dc92de4c6d7afffe6c99e4b813ce15d51b152fc5cfeabf2342e388d3f88e141f2dea82b25d50b689f88f622111d8d4d1999fb3e1298e7374501306f60c4a4",
+      "createdAt": "2026-10-31T12:00:00.000Z"
+    },
+    {
+      "id": "usr-waiter-2",
+      "name": "Bima Saputra",
+      "email": "bima@kalarasa.id",
+      "role": "waiter",
+      "isActive": true,
+      "passwordHash": "4aaca4b6f3acfc3c6701ac8356866f3b:a0dc1f5788e5c14503ad1d74855ac1edf2152ea1f8b1790a71e0b5711d697dbe5e01dafbe679626e99074277db430efe9b0ef063dfa2687a54586744a53056fb",
+      "createdAt": "2026-11-15T12:00:00.000Z"
+    },
+    {
+      "id": "usr-kitchen-1",
+      "name": "Chef Dimas Wijaya",
+      "email": "kitchen@kalarasa.id",
+      "role": "kitchen",
+      "isActive": true,
+      "passwordHash": "a96e95aa4509eb7a603d7f3a183fdbdb:ec349444bf5fc9e9c37d1e608bb03b8bc0acff444f44da11988f237040c429db5458bc37c9d9079dcd618fa121f7df39b5645e63c3d8062f7d89f5b063042cf0",
+      "createdAt": "2026-10-11T12:00:00.000Z"
+    }
+  ],
+  "sessions": [
+    {
+      "token": "19cb67bf6b9119e1d56650dbd5c40ca6fd85615b1de31ec5",
+      "userId": "usr-admin",
+      "createdAt": "2026-12-30T02:19:42.610Z"
+    }
+  ],
+  "categories": [
+    {
+      "id": "cat-main",
+      "name": "Hidangan Utama",
+      "slug": "hidangan-utama",
+      "description": "Nasi, mie, dan hidangan khas Nusantara hangat dari dapur utama.",
+      "sortOrder": 1,
+      "isActive": true
+    },
+    {
+      "id": "cat-snack",
+      "name": "Camilan & Pembuka",
+      "slug": "camilan-pembuka",
+      "description": "Sajian ringan untuk berbagi di meja bersama teman dan keluarga.",
+      "sortOrder": 2,
+      "isActive": true
+    },
+    {
+      "id": "cat-coffee",
+      "name": "Kopi & Espresso",
+      "slug": "kopi-espresso",
+      "description": "Seduhan biji kopi pilihan dengan gula aren organik dan susu segar.",
+      "sortOrder": 3,
+      "isActive": true
+    },
+    {
+      "id": "cat-noncoffee",
+      "name": "Minuman Segar",
+      "slug": "minuman-segar",
+      "description": "Teh rempah, jus dingin, dan racikan botanikal pelepas dahaga.",
+      "sortOrder": 4,
+      "isActive": true
+    },
+    {
+      "id": "cat-dessert",
+      "name": "Pencuci Mulut",
+      "slug": "pencuci-mulut",
+      "description": "Penutup manis tradisional dengan sentuhan modern.",
+      "sortOrder": 5,
+      "isActive": true
+    }
+  ],
+  "products": [
+    {
+      "id": "prod-1",
+      "categoryId": "cat-main",
+      "name": "Nasi Goreng Kampung Kala",
+      "slug": "nasi-goreng-kampung-kala",
+      "description": "Nasi goreng bumbu terasi rumahan dengan telur mata sapi, dua tusuk sate ayam arang, acar mentimun, dan kerupuk udang.",
+      "price": 54000,
+      "imageUrl": "/src/assets/images/dish_nasi_goreng_1798596026780.jpg",
+      "imageAccent": "#3D5A45",
+      "stock": 40,
+      "isAvailable": true,
+      "isFeatured": true,
+      "prepMinutes": 12,
+      "createdAt": "2026-10-31T12:00:00.000Z",
+      "updatedAt": "2026-12-28T12:00:00.000Z"
+    },
+    {
+      "id": "prod-2",
+      "categoryId": "cat-main",
+      "name": "Rendang Daging Melati",
+      "slug": "rendang-daging-melati",
+      "description": "Daging sapi pilihan dimasak perlahan 6 jam dengan santan rempah Minang, disajikan bersama nasi pandan, sambal ijo, dan tempe orek.",
+      "price": 78000,
+      "imageUrl": "/src/assets/images/dish_rendang_bowl_1798596029830.jpg",
+      "imageAccent": "#5C3A28",
+      "stock": 22,
+      "isAvailable": true,
+      "isFeatured": true,
+      "prepMinutes": 10,
+      "createdAt": "2026-10-31T12:00:00.000Z",
+      "updatedAt": "2026-12-29T12:00:00.000Z"
+    },
+    {
+      "id": "prod-3",
+      "categoryId": "cat-main",
+      "name": "Mie Goreng Tek-Tek Jawa",
+      "slug": "mie-goreng-tek-tek-jawa",
+      "description": "Mie kuning kenyal tumis bumbu kemiri ebi dengan telur setengah matang, pakcoy panggang, tahu goreng renyah, dan jeruk nipis.",
+      "price": 48000,
+      "imageUrl": "/src/assets/images/dish_mie_tektek_1798596030346.jpg",
+      "imageAccent": "#70582E",
+      "stock": 30,
+      "isAvailable": true,
+      "isFeatured": true,
+      "prepMinutes": 11,
+      "createdAt": "2026-11-05T12:00:00.000Z",
+      "updatedAt": "2026-12-29T12:00:00.000Z"
+    },
+    {
+      "id": "prod-4",
+      "categoryId": "cat-main",
+      "name": "Ayam Bakar Taliwang",
+      "slug": "ayam-bakar-taliwang",
+      "description": "Setengah ekor ayam kampung bakar bumbu cabai merah dan kencur, pelengkap plecing kangkung serta nasi hangat.",
+      "price": 68000,
+      "imageUrl": null,
+      "imageAccent": "#6B3E26",
+      "stock": 16,
+      "isAvailable": true,
+      "isFeatured": false,
+      "prepMinutes": 16,
+      "createdAt": "2026-11-10T12:00:00.000Z",
+      "updatedAt": "2026-12-28T12:00:00.000Z"
+    },
+    {
+      "id": "prod-5",
+      "categoryId": "cat-main",
+      "name": "Soto Betawi Santan Ringan",
+      "slug": "soto-betawi-santan-ringan",
+      "description": "Kuah kaldu sapi aromatik dengan perpaduan santan dan susu segar, potongan sandung lamur, tomat, emping, dan sambal rawit.",
+      "price": 62000,
+      "imageUrl": null,
+      "imageAccent": "#7B6340",
+      "stock": 0,
+      "isAvailable": false,
+      "isFeatured": false,
+      "prepMinutes": 10,
+      "createdAt": "2026-11-15T12:00:00.000Z",
+      "updatedAt": "2026-12-30T12:00:00.000Z"
+    },
+    {
+      "id": "prod-6",
+      "categoryId": "cat-snack",
+      "name": "Tahu Gejrot Cirebon",
+      "slug": "tahu-gejrot-cirebon",
+      "description": "Tahu sumedang garing disiram kuah asam manis gula merah, bawang merah, dan cabai rawit ulek kasar.",
+      "price": 28000,
+      "imageUrl": null,
+      "imageAccent": "#5C4D3C",
+      "stock": null,
+      "isAvailable": true,
+      "isFeatured": false,
+      "prepMinutes": 6,
+      "createdAt": "2026-11-20T12:00:00.000Z",
+      "updatedAt": "2026-12-27T12:00:00.000Z"
+    },
+    {
+      "id": "prod-7",
+      "categoryId": "cat-snack",
+      "name": "Lumpia Semarang Rebung",
+      "slug": "lumpia-semarang-rebung",
+      "description": "Tiga potong lumpia kulit tipis isi rebung manis, ayam suwir, dan telur orak-arik dengan saus kental bawang putih.",
+      "price": 34000,
+      "imageUrl": null,
+      "imageAccent": "#664B2C",
+      "stock": 25,
+      "isAvailable": true,
+      "isFeatured": false,
+      "prepMinutes": 8,
+      "createdAt": "2026-11-20T12:00:00.000Z",
+      "updatedAt": "2026-12-27T12:00:00.000Z"
+    },
+    {
+      "id": "prod-8",
+      "categoryId": "cat-coffee",
+      "name": "Es Kopi Susu Gula Aren",
+      "slug": "es-kopi-susu-gula-aren",
+      "description": "Espresso house blend Arabika Gayo dan Flores berpadu susu segar creamy serta gula aren organik.",
+      "price": 32000,
+      "imageUrl": "/src/assets/images/dish_es_kopi_susu_1798596029116.jpg",
+      "imageAccent": "#4B3621",
+      "stock": null,
+      "isAvailable": true,
+      "isFeatured": true,
+      "prepMinutes": 4,
+      "createdAt": "2026-10-31T12:00:00.000Z",
+      "updatedAt": "2026-12-29T12:00:00.000Z"
+    },
+    {
+      "id": "prod-9",
+      "categoryId": "cat-coffee",
+      "name": "Kopi Tubruk Single Origin",
+      "slug": "kopi-tubruk-single-origin",
+      "description": "Seduhan hangat biji kopi Toraja giling medium dengan karakter cokelat hitam dan aroma rempah lembut.",
+      "price": 26000,
+      "imageUrl": null,
+      "imageAccent": "#332924",
+      "stock": null,
+      "isAvailable": true,
+      "isFeatured": false,
+      "prepMinutes": 4,
+      "createdAt": "2026-11-10T12:00:00.000Z",
+      "updatedAt": "2026-12-26T12:00:00.000Z"
+    },
+    {
+      "id": "prod-10",
+      "categoryId": "cat-noncoffee",
+      "name": "Es Teh Serai Jeruk Nipis",
+      "slug": "es-teh-serai-jeruk-nipis",
+      "description": "Infusi teh hitam pilihan bersama serai segar memar, madu hutan, dan perasan jeruk nipis.",
+      "price": 24000,
+      "imageUrl": null,
+      "imageAccent": "#3C5944",
+      "stock": null,
+      "isAvailable": true,
+      "isFeatured": false,
+      "prepMinutes": 3,
+      "createdAt": "2026-11-12T12:00:00.000Z",
+      "updatedAt": "2026-12-26T12:00:00.000Z"
+    },
+    {
+      "id": "prod-11",
+      "categoryId": "cat-noncoffee",
+      "name": "Wedang Uwuh Hangat",
+      "slug": "wedang-uwuh-hangat",
+      "description": "Minuman rempah tradisional Yogyakarta berisi jahe bakar, kayu secang, cengkeh, kapulaga, dan gula batu.",
+      "price": 28000,
+      "imageUrl": null,
+      "imageAccent": "#6E2D32",
+      "stock": 30,
+      "isAvailable": true,
+      "isFeatured": false,
+      "prepMinutes": 5,
+      "createdAt": "2026-11-12T12:00:00.000Z",
+      "updatedAt": "2026-12-26T12:00:00.000Z"
+    },
+    {
+      "id": "prod-12",
+      "categoryId": "cat-dessert",
+      "name": "Pisang Goreng Karamel",
+      "slug": "pisang-goreng-karamel",
+      "description": "Pisang kepok goreng renyah berlapis saus gula aren hangat, taburan kelapa sangrai, dan gelato vanila.",
+      "price": 38000,
+      "imageUrl": "/src/assets/images/dish_pisang_goreng_1798596029725.jpg",
+      "imageAccent": "#7C5630",
+      "stock": 18,
+      "isAvailable": true,
+      "isFeatured": true,
+      "prepMinutes": 8,
+      "createdAt": "2026-11-08T12:00:00.000Z",
+      "updatedAt": "2026-12-29T12:00:00.000Z"
+    }
+  ],
+  "tables": [
+    {
+      "id": "tbl-01",
+      "number": "01",
+      "name": "Meja 01",
+      "zone": "Indoor Utama",
+      "capacity": 2,
+      "status": "occupied",
+      "qrToken": "KR-01-A91F2C",
+      "updatedAt": "2026-12-30T02:12:57.470Z"
+    },
+    {
+      "id": "tbl-02",
+      "number": "02",
+      "name": "Meja 02",
+      "zone": "Indoor Utama",
+      "capacity": 4,
+      "status": "occupied",
+      "qrToken": "KR-02-B73E4D",
+      "updatedAt": "2026-12-30T01:52:27.657Z"
+    },
+    {
+      "id": "tbl-03",
+      "number": "03",
+      "name": "Meja 03",
+      "zone": "Indoor Utama",
+      "capacity": 4,
+      "status": "available",
+      "qrToken": "KR-03-C54A8E",
+      "updatedAt": "2026-12-29T12:00:00.000Z"
+    },
+    {
+      "id": "tbl-04",
+      "number": "04",
+      "name": "Meja 04",
+      "zone": "Teras Taman",
+      "capacity": 4,
+      "status": "occupied",
+      "qrToken": "KR-04-D28B1F",
+      "updatedAt": "2026-12-30T01:57:27.657Z"
+    },
+    {
+      "id": "tbl-05",
+      "number": "05",
+      "name": "Meja 05",
+      "zone": "Teras Taman",
+      "capacity": 6,
+      "status": "available",
+      "qrToken": "KR-05-E61C9A",
+      "updatedAt": "2026-12-29T12:00:00.000Z"
+    },
+    {
+      "id": "tbl-06",
+      "number": "06",
+      "name": "Meja 06",
+      "zone": "Teras Taman",
+      "capacity": 2,
+      "status": "reserved",
+      "qrToken": "KR-06-F82D3B",
+      "updatedAt": "2026-12-30T01:26:27.657Z"
+    },
+    {
+      "id": "tbl-07",
+      "number": "07",
+      "name": "Meja 07",
+      "zone": "Ruang Tengah",
+      "capacity": 4,
+      "status": "occupied",
+      "qrToken": "KR-07-G19E5C",
+      "updatedAt": "2026-12-30T02:02:27.657Z"
+    },
+    {
+      "id": "tbl-08",
+      "number": "08",
+      "name": "Meja 08",
+      "zone": "Ruang Tengah",
+      "capacity": 8,
+      "status": "occupied",
+      "qrToken": "KR-08-H47F6D",
+      "updatedAt": "2026-12-30T02:16:56.687Z"
+    },
+    {
+      "id": "tbl-2596e7a4",
+      "number": "09",
+      "name": "Meja 9",
+      "zone": "Indoor Utama",
+      "capacity": 4,
+      "status": "available",
+      "qrToken": "KR-09-B1D2354F65",
+      "updatedAt": "2026-12-30T02:48:00.064Z"
+    }
+  ],
+  "orders": [
+    {
+      "id": "ord-ba1514cf5ffc",
+      "orderNumber": "ORD-20261230-0107",
+      "queueNumber": "A018",
+      "source": "cashier",
+      "orderType": "dine_in",
+      "tableId": "tbl-08",
+      "tableNumber": "08",
+      "tableToken": "KR-08-H47F6D",
+      "customerName": "oke",
+      "notes": "",
+      "orderStatus": "pending",
+      "paymentStatus": "paid",
+      "subtotal": 128000,
+      "taxAmount": 13440,
+      "serviceCharge": 6400,
+      "totalAmount": 147840,
+      "assignedWaiterId": "usr-admin",
+      "assignedWaiterName": "Raka Pratama",
+      "calledAt": null,
+      "createdAt": "2026-12-30T02:16:56.687Z",
+      "updatedAt": "2026-12-30T02:16:56.687Z",
+      "items": [
+        {
+          "id": "ord-ba1514cf5ffc-item-1",
+          "productId": "prod-8",
+          "productName": "Es Kopi Susu Gula Aren",
+          "unitPrice": 32000,
+          "quantity": 4,
+          "subtotal": 128000,
+          "notes": ""
+        }
+      ],
+      "payment": {
+        "id": "pay-298a9d55e489",
+        "orderId": "ord-ba1514cf5ffc",
+        "invoiceNumber": "INV-20261230-0107",
+        "method": "cash",
+        "amount": 147840,
+        "status": "paid",
+        "qrisReference": null,
+        "qrisPayload": null,
+        "expiresAt": null,
+        "paidAt": "2026-12-30T02:16:56.687Z",
+        "createdAt": "2026-12-30T02:16:56.687Z",
+        "updatedAt": "2026-12-30T02:16:56.687Z"
+      },
+      "statusHistory": [
+        {
+          "id": "hist-3061b193",
+          "orderId": "ord-ba1514cf5ffc",
+          "fromStatus": null,
+          "toStatus": "pending",
+          "changedByName": "Raka Pratama",
+          "changedByRole": "admin",
+          "note": "Pesanan lunas & langsung diteruskan ke antrean dapur",
+          "createdAt": "2026-12-30T02:16:56.687Z"
+        }
+      ]
+    },
+    {
+      "id": "ord-2349fddd705a",
+      "orderNumber": "ORD-20261230-0106",
+      "queueNumber": "A017",
+      "source": "qr",
+      "orderType": "dine_in",
+      "tableId": "tbl-01",
+      "tableNumber": "01",
+      "tableToken": "KR-01-A91F2C",
+      "customerName": "angga",
+      "notes": "",
+      "orderStatus": "pending",
+      "paymentStatus": "paid",
+      "subtotal": 28000,
+      "taxAmount": 2940,
+      "serviceCharge": 1400,
+      "totalAmount": 32340,
+      "assignedWaiterId": "usr-admin",
+      "assignedWaiterName": "Raka Pratama",
+      "calledAt": null,
+      "createdAt": "2026-12-30T02:12:46.606Z",
+      "updatedAt": "2026-12-30T02:14:58.042Z",
+      "items": [
+        {
+          "id": "ord-2349fddd705a-item-1",
+          "productId": "prod-6",
+          "productName": "Tahu Gejrot Cirebon",
+          "unitPrice": 28000,
+          "quantity": 1,
+          "subtotal": 28000,
+          "notes": ""
+        }
+      ],
+      "payment": {
+        "id": "pay-8a17c024cb81",
+        "orderId": "ord-2349fddd705a",
+        "invoiceNumber": "INV-20261230-0106",
+        "method": "qris",
+        "amount": 32340,
+        "status": "paid",
+        "qrisReference": "QRIS-INV-20261230-0106",
+        "qrisPayload": "00020101021226620014ID.KALARASA.WWW01189360050300000898745408323405802ID",
+        "expiresAt": "2026-12-30T02:22:53.272Z",
+        "paidAt": "2026-12-30T02:12:57.470Z",
+        "createdAt": "2026-12-30T02:12:46.606Z",
+        "updatedAt": "2026-12-30T02:12:57.470Z"
+      },
+      "statusHistory": [
+        {
+          "id": "hist-c47102ba",
+          "orderId": "ord-2349fddd705a",
+          "fromStatus": null,
+          "toStatus": "awaiting_payment",
+          "changedByName": "Customer QR",
+          "changedByRole": "customer",
+          "note": "Menunggu validasi pembayaran melalui webhook payment gateway",
+          "createdAt": "2026-12-30T02:12:46.606Z"
+        },
+        {
+          "id": "hist-0d1d5b79",
+          "orderId": "ord-2349fddd705a",
+          "fromStatus": "awaiting_payment",
+          "toStatus": "pending",
+          "changedByName": "Payment Gateway Webhook",
+          "changedByRole": "system",
+          "note": "Pembayaran INV-20261230-0106 tervalidasi. Nomor antrean A017 diterbitkan.",
+          "createdAt": "2026-12-30T02:12:57.470Z"
+        },
+        {
+          "id": "hist-f306249c",
+          "orderId": "ord-2349fddd705a",
+          "fromStatus": "pending",
+          "toStatus": "pending",
+          "changedByName": "Raka Pratama",
+          "changedByRole": "admin",
+          "note": "Pesanan diambil alih oleh Raka Pratama",
+          "createdAt": "2026-12-30T02:14:58.042Z"
+        }
+      ]
+    },
+    {
+      "id": "ord-101",
+      "orderNumber": "ORD-20261229-0101",
+      "queueNumber": "A012",
+      "source": "qr",
+      "orderType": "dine_in",
+      "tableId": "tbl-01",
+      "tableNumber": "01",
+      "tableToken": "KR-01-A91F2C",
+      "customerName": "Tamu Meja 01",
+      "notes": "Pedas sedang untuk nasi goreng.",
+      "orderStatus": "completed",
+      "paymentStatus": "paid",
+      "subtotal": 172000,
+      "taxAmount": 18060,
+      "serviceCharge": 8600,
+      "totalAmount": 198660,
+      "assignedWaiterId": "usr-waiter-1",
+      "assignedWaiterName": "Nadia Kusuma",
+      "calledAt": "2026-12-30T02:14:16.067Z",
+      "createdAt": "2026-12-30T01:48:27.657Z",
+      "updatedAt": "2026-12-30T02:15:27.344Z",
+      "items": [
+        {
+          "id": "ord-101-item-1",
+          "productId": "prod-1",
+          "productName": "Nasi Goreng Kampung Kala",
+          "unitPrice": 54000,
+          "quantity": 2,
+          "subtotal": 108000,
+          "notes": "Tanpa acar"
+        },
+        {
+          "id": "ord-101-item-2",
+          "productId": "prod-8",
+          "productName": "Es Kopi Susu Gula Aren",
+          "unitPrice": 32000,
+          "quantity": 2,
+          "subtotal": 64000,
+          "notes": "Es sedikit"
+        }
+      ],
+      "payment": {
+        "id": "pay-ord-101",
+        "orderId": "ord-101",
+        "invoiceNumber": "INV-20261229-0101",
+        "method": "qris",
+        "amount": 198660,
+        "status": "paid",
+        "qrisReference": "QRIS-INV-20261229-0101",
+        "qrisPayload": "00020101021226620014ID.KALARASA.WWW011893600503000008987454081986605802ID",
+        "expiresAt": null,
+        "paidAt": "2026-12-30T01:48:27.657Z",
+        "createdAt": "2026-12-30T01:48:27.657Z",
+        "updatedAt": "2026-12-30T01:48:27.657Z"
+      },
+      "statusHistory": [
+        {
+          "id": "hist-ord-101-1",
+          "orderId": "ord-101",
+          "fromStatus": null,
+          "toStatus": "ready",
+          "changedByName": "Sistem Pembayaran QR",
+          "changedByRole": "system",
+          "note": "Pesanan dibuat dari scan QR meja",
+          "createdAt": "2026-12-30T01:48:27.657Z"
+        },
+        {
+          "id": "hist-b942bc53",
+          "orderId": "ord-101",
+          "fromStatus": "ready",
+          "toStatus": "delivering",
+          "changedByName": "Raka Pratama",
+          "changedByRole": "admin",
+          "note": "Status diubah menjadi delivering",
+          "createdAt": "2026-12-30T02:15:23.513Z"
+        },
+        {
+          "id": "hist-f63e8d7b",
+          "orderId": "ord-101",
+          "fromStatus": "delivering",
+          "toStatus": "completed",
+          "changedByName": "Raka Pratama",
+          "changedByRole": "admin",
+          "note": "Status diubah menjadi completed",
+          "createdAt": "2026-12-30T02:15:27.344Z"
+        }
+      ]
+    },
+    {
+      "id": "ord-102",
+      "orderNumber": "ORD-20261229-0102",
+      "queueNumber": "A013",
+      "source": "cashier",
+      "orderType": "dine_in",
+      "tableId": "tbl-02",
+      "tableNumber": "02",
+      "tableToken": "KR-02-B73E4D",
+      "customerName": "Siti Rahma",
+      "notes": "Sambal dipisah.",
+      "orderStatus": "processing",
+      "paymentStatus": "paid",
+      "subtotal": 174000,
+      "taxAmount": 18270,
+      "serviceCharge": 8700,
+      "totalAmount": 200970,
+      "assignedWaiterId": "usr-waiter-1",
+      "assignedWaiterName": "Nadia Kusuma",
+      "calledAt": null,
+      "createdAt": "2026-12-30T01:53:27.657Z",
+      "updatedAt": "2026-12-30T01:53:27.657Z",
+      "items": [
+        {
+          "id": "ord-102-item-1",
+          "productId": "prod-2",
+          "productName": "Rendang Daging Melati",
+          "unitPrice": 78000,
+          "quantity": 1,
+          "subtotal": 78000,
+          "notes": ""
+        },
+        {
+          "id": "ord-102-item-2",
+          "productId": "prod-3",
+          "productName": "Mie Goreng Tek-Tek Jawa",
+          "unitPrice": 48000,
+          "quantity": 1,
+          "subtotal": 48000,
+          "notes": "Telur matang"
+        },
+        {
+          "id": "ord-102-item-3",
+          "productId": "prod-10",
+          "productName": "Es Teh Serai Jeruk Nipis",
+          "unitPrice": 24000,
+          "quantity": 2,
+          "subtotal": 48000,
+          "notes": ""
+        }
+      ],
+      "payment": {
+        "id": "pay-ord-102",
+        "orderId": "ord-102",
+        "invoiceNumber": "INV-20261229-0102",
+        "method": "card",
+        "amount": 200970,
+        "status": "paid",
+        "qrisReference": null,
+        "qrisPayload": null,
+        "expiresAt": null,
+        "paidAt": "2026-12-30T01:53:27.657Z",
+        "createdAt": "2026-12-30T01:53:27.657Z",
+        "updatedAt": "2026-12-30T01:53:27.657Z"
+      },
+      "statusHistory": [
+        {
+          "id": "hist-ord-102-1",
+          "orderId": "ord-102",
+          "fromStatus": null,
+          "toStatus": "processing",
+          "changedByName": "Nadia Kusuma",
+          "changedByRole": "waiter",
+          "note": "Pesanan walk-in dibuat dari POS kasir",
+          "createdAt": "2026-12-30T01:53:27.657Z"
+        }
+      ]
+    },
+    {
+      "id": "ord-103",
+      "orderNumber": "ORD-20261229-0103",
+      "queueNumber": "A014",
+      "source": "qr",
+      "orderType": "dine_in",
+      "tableId": "tbl-04",
+      "tableNumber": "04",
+      "tableToken": "KR-04-D28B1F",
+      "customerName": "Tamu Meja 04",
+      "notes": "",
+      "orderStatus": "processing",
+      "paymentStatus": "paid",
+      "subtotal": 134000,
+      "taxAmount": 14070,
+      "serviceCharge": 6700,
+      "totalAmount": 154770,
+      "assignedWaiterId": "usr-waiter-2",
+      "assignedWaiterName": "Bima Saputra",
+      "calledAt": null,
+      "createdAt": "2026-12-30T01:59:27.657Z",
+      "updatedAt": "2026-12-30T01:59:27.657Z",
+      "items": [
+        {
+          "id": "ord-103-item-1",
+          "productId": "prod-4",
+          "productName": "Ayam Bakar Taliwang",
+          "unitPrice": 68000,
+          "quantity": 1,
+          "subtotal": 68000,
+          "notes": ""
+        },
+        {
+          "id": "ord-103-item-2",
+          "productId": "prod-7",
+          "productName": "Lumpia Semarang Rebung",
+          "unitPrice": 34000,
+          "quantity": 1,
+          "subtotal": 34000,
+          "notes": ""
+        },
+        {
+          "id": "ord-103-item-3",
+          "productId": "prod-8",
+          "productName": "Es Kopi Susu Gula Aren",
+          "unitPrice": 32000,
+          "quantity": 1,
+          "subtotal": 32000,
+          "notes": ""
+        }
+      ],
+      "payment": {
+        "id": "pay-ord-103",
+        "orderId": "ord-103",
+        "invoiceNumber": "INV-20261229-0103",
+        "method": "qris",
+        "amount": 154770,
+        "status": "paid",
+        "qrisReference": "QRIS-INV-20261229-0103",
+        "qrisPayload": "00020101021226620014ID.KALARASA.WWW011893600503000008987454081547705802ID",
+        "expiresAt": null,
+        "paidAt": "2026-12-30T01:59:27.657Z",
+        "createdAt": "2026-12-30T01:59:27.657Z",
+        "updatedAt": "2026-12-30T01:59:27.657Z"
+      },
+      "statusHistory": [
+        {
+          "id": "hist-ord-103-1",
+          "orderId": "ord-103",
+          "fromStatus": null,
+          "toStatus": "processing",
+          "changedByName": "Sistem Pembayaran QR",
+          "changedByRole": "system",
+          "note": "Pesanan dibuat dari scan QR meja",
+          "createdAt": "2026-12-30T01:59:27.657Z"
+        }
+      ]
+    },
+    {
+      "id": "ord-104",
+      "orderNumber": "ORD-20261229-0104",
+      "queueNumber": "A015",
+      "source": "qr",
+      "orderType": "dine_in",
+      "tableId": "tbl-07",
+      "tableNumber": "07",
+      "tableToken": "KR-07-G19E5C",
+      "customerName": "Fajar Nugroho",
+      "notes": "Tolong diantar bersamaan.",
+      "orderStatus": "pending",
+      "paymentStatus": "paid",
+      "subtotal": 120000,
+      "taxAmount": 12600,
+      "serviceCharge": 6000,
+      "totalAmount": 138600,
+      "assignedWaiterId": "usr-admin",
+      "assignedWaiterName": "Raka Pratama",
+      "calledAt": null,
+      "createdAt": "2026-12-30T02:03:27.657Z",
+      "updatedAt": "2026-12-30T02:15:40.341Z",
+      "items": [
+        {
+          "id": "ord-104-item-1",
+          "productId": "prod-1",
+          "productName": "Nasi Goreng Kampung Kala",
+          "unitPrice": 54000,
+          "quantity": 1,
+          "subtotal": 54000,
+          "notes": ""
+        },
+        {
+          "id": "ord-104-item-2",
+          "productId": "prod-12",
+          "productName": "Pisang Goreng Karamel",
+          "unitPrice": 38000,
+          "quantity": 1,
+          "subtotal": 38000,
+          "notes": ""
+        },
+        {
+          "id": "ord-104-item-3",
+          "productId": "prod-11",
+          "productName": "Wedang Uwuh Hangat",
+          "unitPrice": 28000,
+          "quantity": 1,
+          "subtotal": 28000,
+          "notes": ""
+        }
+      ],
+      "payment": {
+        "id": "pay-ord-104",
+        "orderId": "ord-104",
+        "invoiceNumber": "INV-20261229-0104",
+        "method": "qris",
+        "amount": 138600,
+        "status": "paid",
+        "qrisReference": "QRIS-INV-20261229-0104",
+        "qrisPayload": "00020101021226620014ID.KALARASA.WWW011893600503000008987454081386005802ID",
+        "expiresAt": null,
+        "paidAt": "2026-12-30T02:03:27.657Z",
+        "createdAt": "2026-12-30T02:03:27.657Z",
+        "updatedAt": "2026-12-30T02:03:27.657Z"
+      },
+      "statusHistory": [
+        {
+          "id": "hist-ord-104-1",
+          "orderId": "ord-104",
+          "fromStatus": null,
+          "toStatus": "pending",
+          "changedByName": "Sistem Pembayaran QR",
+          "changedByRole": "system",
+          "note": "Pesanan dibuat dari scan QR meja",
+          "createdAt": "2026-12-30T02:03:27.657Z"
+        },
+        {
+          "id": "hist-125a892c",
+          "orderId": "ord-104",
+          "fromStatus": "pending",
+          "toStatus": "pending",
+          "changedByName": "Raka Pratama",
+          "changedByRole": "admin",
+          "note": "Pesanan diambil alih oleh Raka Pratama",
+          "createdAt": "2026-12-30T02:15:40.341Z"
+        }
+      ]
+    },
+    {
+      "id": "ord-105",
+      "orderNumber": "ORD-20261229-0105",
+      "queueNumber": "A016",
+      "source": "cashier",
+      "orderType": "takeaway",
+      "tableId": null,
+      "tableNumber": null,
+      "tableToken": null,
+      "customerName": "Dina Maharani",
+      "notes": "Alat makan tidak perlu.",
+      "orderStatus": "pending",
+      "paymentStatus": "paid",
+      "subtotal": 134000,
+      "taxAmount": 13400,
+      "serviceCharge": 0,
+      "totalAmount": 147400,
+      "assignedWaiterId": "usr-waiter-2",
+      "assignedWaiterName": "Bima Saputra",
+      "calledAt": null,
+      "createdAt": "2026-12-30T02:05:27.657Z",
+      "updatedAt": "2026-12-30T02:05:27.657Z",
+      "items": [
+        {
+          "id": "ord-105-item-1",
+          "productId": "prod-8",
+          "productName": "Es Kopi Susu Gula Aren",
+          "unitPrice": 32000,
+          "quantity": 3,
+          "subtotal": 96000,
+          "notes": ""
+        },
+        {
+          "id": "ord-105-item-2",
+          "productId": "prod-12",
+          "productName": "Pisang Goreng Karamel",
+          "unitPrice": 38000,
+          "quantity": 1,
+          "subtotal": 38000,
+          "notes": ""
+        }
+      ],
+      "payment": {
+        "id": "pay-ord-105",
+        "orderId": "ord-105",
+        "invoiceNumber": "INV-20261229-0105",
+        "method": "cash",
+        "amount": 147400,
+        "status": "paid",
+        "qrisReference": null,
+        "qrisPayload": null,
+        "expiresAt": null,
+        "paidAt": "2026-12-30T02:05:27.657Z",
+        "createdAt": "2026-12-30T02:05:27.657Z",
+        "updatedAt": "2026-12-30T02:05:27.657Z"
+      },
+      "statusHistory": [
+        {
+          "id": "hist-ord-105-1",
+          "orderId": "ord-105",
+          "fromStatus": null,
+          "toStatus": "pending",
+          "changedByName": "Bima Saputra",
+          "changedByRole": "waiter",
+          "note": "Pesanan walk-in dibuat dari POS kasir",
+          "createdAt": "2026-12-30T02:05:27.657Z"
+        }
+      ]
+    },
+    {
+      "id": "ord-095",
+      "orderNumber": "ORD-20261229-0095",
+      "queueNumber": "A011",
+      "source": "qr",
+      "orderType": "dine_in",
+      "tableId": "tbl-03",
+      "tableNumber": "03",
+      "tableToken": "KR-03-C54A8E",
+      "customerName": "Andi Wijaya",
+      "notes": "",
+      "orderStatus": "completed",
+      "paymentStatus": "paid",
+      "subtotal": 220000,
+      "taxAmount": 23100,
+      "serviceCharge": 11000,
+      "totalAmount": 254100,
+      "assignedWaiterId": "usr-waiter-1",
+      "assignedWaiterName": "Nadia Kusuma",
+      "calledAt": null,
+      "createdAt": "2026-12-30T01:18:27.657Z",
+      "updatedAt": "2026-12-30T01:18:27.657Z",
+      "items": [
+        {
+          "id": "ord-095-item-1",
+          "productId": "prod-2",
+          "productName": "Rendang Daging Melati",
+          "unitPrice": 78000,
+          "quantity": 2,
+          "subtotal": 156000,
+          "notes": ""
+        },
+        {
+          "id": "ord-095-item-2",
+          "productId": "prod-8",
+          "productName": "Es Kopi Susu Gula Aren",
+          "unitPrice": 32000,
+          "quantity": 2,
+          "subtotal": 64000,
+          "notes": ""
+        }
+      ],
+      "payment": {
+        "id": "pay-ord-095",
+        "orderId": "ord-095",
+        "invoiceNumber": "INV-20261229-0095",
+        "method": "qris",
+        "amount": 254100,
+        "status": "paid",
+        "qrisReference": "QRIS-INV-20261229-0095",
+        "qrisPayload": "00020101021226620014ID.KALARASA.WWW011893600503000008987454082541005802ID",
+        "expiresAt": null,
+        "paidAt": "2026-12-30T01:18:27.657Z",
+        "createdAt": "2026-12-30T01:18:27.657Z",
+        "updatedAt": "2026-12-30T01:18:27.657Z"
+      },
+      "statusHistory": [
+        {
+          "id": "hist-ord-095-1",
+          "orderId": "ord-095",
+          "fromStatus": null,
+          "toStatus": "completed",
+          "changedByName": "Sistem Pembayaran QR",
+          "changedByRole": "system",
+          "note": "Pesanan dibuat dari scan QR meja",
+          "createdAt": "2026-12-30T01:18:27.657Z"
+        }
+      ]
+    },
+    {
+      "id": "ord-094",
+      "orderNumber": "ORD-20261229-0094",
+      "queueNumber": "A010",
+      "source": "cashier",
+      "orderType": "takeaway",
+      "tableId": null,
+      "tableNumber": null,
+      "tableToken": null,
+      "customerName": "Putri Lestari",
+      "notes": "",
+      "orderStatus": "completed",
+      "paymentStatus": "paid",
+      "subtotal": 172000,
+      "taxAmount": 17200,
+      "serviceCharge": 0,
+      "totalAmount": 189200,
+      "assignedWaiterId": "usr-waiter-2",
+      "assignedWaiterName": "Bima Saputra",
+      "calledAt": null,
+      "createdAt": "2026-12-30T00:41:27.657Z",
+      "updatedAt": "2026-12-30T00:41:27.657Z",
+      "items": [
+        {
+          "id": "ord-094-item-1",
+          "productId": "prod-3",
+          "productName": "Mie Goreng Tek-Tek Jawa",
+          "unitPrice": 48000,
+          "quantity": 2,
+          "subtotal": 96000,
+          "notes": ""
+        },
+        {
+          "id": "ord-094-item-2",
+          "productId": "prod-6",
+          "productName": "Tahu Gejrot Cirebon",
+          "unitPrice": 28000,
+          "quantity": 1,
+          "subtotal": 28000,
+          "notes": ""
+        },
+        {
+          "id": "ord-094-item-3",
+          "productId": "prod-10",
+          "productName": "Es Teh Serai Jeruk Nipis",
+          "unitPrice": 24000,
+          "quantity": 2,
+          "subtotal": 48000,
+          "notes": ""
+        }
+      ],
+      "payment": {
+        "id": "pay-ord-094",
+        "orderId": "ord-094",
+        "invoiceNumber": "INV-20261229-0094",
+        "method": "cash",
+        "amount": 189200,
+        "status": "paid",
+        "qrisReference": null,
+        "qrisPayload": null,
+        "expiresAt": null,
+        "paidAt": "2026-12-30T00:41:27.657Z",
+        "createdAt": "2026-12-30T00:41:27.657Z",
+        "updatedAt": "2026-12-30T00:41:27.657Z"
+      },
+      "statusHistory": [
+        {
+          "id": "hist-ord-094-1",
+          "orderId": "ord-094",
+          "fromStatus": null,
+          "toStatus": "completed",
+          "changedByName": "Bima Saputra",
+          "changedByRole": "waiter",
+          "note": "Pesanan walk-in dibuat dari POS kasir",
+          "createdAt": "2026-12-30T00:41:27.657Z"
+        }
+      ]
+    },
+    {
+      "id": "ord-090",
+      "orderNumber": "ORD-20261228-0090",
+      "queueNumber": "A044",
+      "source": "qr",
+      "orderType": "dine_in",
+      "tableId": "tbl-05",
+      "tableNumber": "05",
+      "tableToken": "KR-05-E61C9A",
+      "customerName": "Hendra Gunawan",
+      "notes": "",
+      "orderStatus": "completed",
+      "paymentStatus": "paid",
+      "subtotal": 490000,
+      "taxAmount": 51450,
+      "serviceCharge": 24500,
+      "totalAmount": 565950,
+      "assignedWaiterId": "usr-waiter-1",
+      "assignedWaiterName": "Nadia Kusuma",
+      "calledAt": null,
+      "createdAt": "2026-12-29T19:15:00.000Z",
+      "updatedAt": "2026-12-29T19:15:00.000Z",
+      "items": [
+        {
+          "id": "ord-090-item-1",
+          "productId": "prod-1",
+          "productName": "Nasi Goreng Kampung Kala",
+          "unitPrice": 54000,
+          "quantity": 3,
+          "subtotal": 162000,
+          "notes": ""
+        },
+        {
+          "id": "ord-090-item-2",
+          "productId": "prod-2",
+          "productName": "Rendang Daging Melati",
+          "unitPrice": 78000,
+          "quantity": 2,
+          "subtotal": 156000,
+          "notes": ""
+        },
+        {
+          "id": "ord-090-item-3",
+          "productId": "prod-12",
+          "productName": "Pisang Goreng Karamel",
+          "unitPrice": 38000,
+          "quantity": 2,
+          "subtotal": 76000,
+          "notes": ""
+        },
+        {
+          "id": "ord-090-item-4",
+          "productId": "prod-8",
+          "productName": "Es Kopi Susu Gula Aren",
+          "unitPrice": 32000,
+          "quantity": 3,
+          "subtotal": 96000,
+          "notes": ""
+        }
+      ],
+      "payment": {
+        "id": "pay-ord-090",
+        "orderId": "ord-090",
+        "invoiceNumber": "INV-20261228-0090",
+        "method": "qris",
+        "amount": 565950,
+        "status": "paid",
+        "qrisReference": "QRIS-INV-20261228-0090",
+        "qrisPayload": "00020101021226620014ID.KALARASA.WWW011893600503000008987454085659505802ID",
+        "expiresAt": null,
+        "paidAt": "2026-12-29T19:15:00.000Z",
+        "createdAt": "2026-12-29T19:15:00.000Z",
+        "updatedAt": "2026-12-29T19:15:00.000Z"
+      },
+      "statusHistory": [
+        {
+          "id": "hist-ord-090-1",
+          "orderId": "ord-090",
+          "fromStatus": null,
+          "toStatus": "completed",
+          "changedByName": "Sistem Pembayaran QR",
+          "changedByRole": "system",
+          "note": "Pesanan dibuat dari scan QR meja",
+          "createdAt": "2026-12-29T19:15:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "ord-089",
+      "orderNumber": "ORD-20261227-0089",
+      "queueNumber": "A038",
+      "source": "cashier",
+      "orderType": "dine_in",
+      "tableId": "tbl-08",
+      "tableNumber": "08",
+      "tableToken": "KR-08-H47F6D",
+      "customerName": "Keluarga Santoso",
+      "notes": "",
+      "orderStatus": "completed",
+      "paymentStatus": "paid",
+      "subtotal": 534000,
+      "taxAmount": 56070,
+      "serviceCharge": 26700,
+      "totalAmount": 616770,
+      "assignedWaiterId": "usr-waiter-2",
+      "assignedWaiterName": "Bima Saputra",
+      "calledAt": null,
+      "createdAt": "2026-12-28T13:30:00.000Z",
+      "updatedAt": "2026-12-28T13:30:00.000Z",
+      "items": [
+        {
+          "id": "ord-089-item-1",
+          "productId": "prod-2",
+          "productName": "Rendang Daging Melati",
+          "unitPrice": 78000,
+          "quantity": 3,
+          "subtotal": 234000,
+          "notes": ""
+        },
+        {
+          "id": "ord-089-item-2",
+          "productId": "prod-4",
+          "productName": "Ayam Bakar Taliwang",
+          "unitPrice": 68000,
+          "quantity": 2,
+          "subtotal": 136000,
+          "notes": ""
+        },
+        {
+          "id": "ord-089-item-3",
+          "productId": "prod-7",
+          "productName": "Lumpia Semarang Rebung",
+          "unitPrice": 34000,
+          "quantity": 2,
+          "subtotal": 68000,
+          "notes": ""
+        },
+        {
+          "id": "ord-089-item-4",
+          "productId": "prod-10",
+          "productName": "Es Teh Serai Jeruk Nipis",
+          "unitPrice": 24000,
+          "quantity": 4,
+          "subtotal": 96000,
+          "notes": ""
+        }
+      ],
+      "payment": {
+        "id": "pay-ord-089",
+        "orderId": "ord-089",
+        "invoiceNumber": "INV-20261227-0089",
+        "method": "card",
+        "amount": 616770,
+        "status": "paid",
+        "qrisReference": null,
+        "qrisPayload": null,
+        "expiresAt": null,
+        "paidAt": "2026-12-28T13:30:00.000Z",
+        "createdAt": "2026-12-28T13:30:00.000Z",
+        "updatedAt": "2026-12-28T13:30:00.000Z"
+      },
+      "statusHistory": [
+        {
+          "id": "hist-ord-089-1",
+          "orderId": "ord-089",
+          "fromStatus": null,
+          "toStatus": "completed",
+          "changedByName": "Bima Saputra",
+          "changedByRole": "waiter",
+          "note": "Pesanan walk-in dibuat dari POS kasir",
+          "createdAt": "2026-12-28T13:30:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "ord-088",
+      "orderNumber": "ORD-20261226-0088",
+      "queueNumber": "A031",
+      "source": "qr",
+      "orderType": "dine_in",
+      "tableId": "tbl-02",
+      "tableNumber": "02",
+      "tableToken": "KR-02-B73E4D",
+      "customerName": "Maya Putri",
+      "notes": "",
+      "orderStatus": "completed",
+      "paymentStatus": "paid",
+      "subtotal": 198000,
+      "taxAmount": 20790,
+      "serviceCharge": 9900,
+      "totalAmount": 228690,
+      "assignedWaiterId": "usr-waiter-1",
+      "assignedWaiterName": "Nadia Kusuma",
+      "calledAt": null,
+      "createdAt": "2026-12-27T18:20:00.000Z",
+      "updatedAt": "2026-12-27T18:20:00.000Z",
+      "items": [
+        {
+          "id": "ord-088-item-1",
+          "productId": "prod-3",
+          "productName": "Mie Goreng Tek-Tek Jawa",
+          "unitPrice": 48000,
+          "quantity": 2,
+          "subtotal": 96000,
+          "notes": ""
+        },
+        {
+          "id": "ord-088-item-2",
+          "productId": "prod-8",
+          "productName": "Es Kopi Susu Gula Aren",
+          "unitPrice": 32000,
+          "quantity": 2,
+          "subtotal": 64000,
+          "notes": ""
+        },
+        {
+          "id": "ord-088-item-3",
+          "productId": "prod-12",
+          "productName": "Pisang Goreng Karamel",
+          "unitPrice": 38000,
+          "quantity": 1,
+          "subtotal": 38000,
+          "notes": ""
+        }
+      ],
+      "payment": {
+        "id": "pay-ord-088",
+        "orderId": "ord-088",
+        "invoiceNumber": "INV-20261226-0088",
+        "method": "qris",
+        "amount": 228690,
+        "status": "paid",
+        "qrisReference": "QRIS-INV-20261226-0088",
+        "qrisPayload": "00020101021226620014ID.KALARASA.WWW011893600503000008987454082286905802ID",
+        "expiresAt": null,
+        "paidAt": "2026-12-27T18:20:00.000Z",
+        "createdAt": "2026-12-27T18:20:00.000Z",
+        "updatedAt": "2026-12-27T18:20:00.000Z"
+      },
+      "statusHistory": [
+        {
+          "id": "hist-ord-088-1",
+          "orderId": "ord-088",
+          "fromStatus": null,
+          "toStatus": "completed",
+          "changedByName": "Sistem Pembayaran QR",
+          "changedByRole": "system",
+          "note": "Pesanan dibuat dari scan QR meja",
+          "createdAt": "2026-12-27T18:20:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "ord-087",
+      "orderNumber": "ORD-20261225-0087",
+      "queueNumber": "A029",
+      "source": "qr",
+      "orderType": "dine_in",
+      "tableId": "tbl-01",
+      "tableNumber": "01",
+      "tableToken": "KR-01-A91F2C",
+      "customerName": "Rizky Hidayat",
+      "notes": "",
+      "orderStatus": "completed",
+      "paymentStatus": "paid",
+      "subtotal": 160000,
+      "taxAmount": 16800,
+      "serviceCharge": 8000,
+      "totalAmount": 184800,
+      "assignedWaiterId": "usr-waiter-1",
+      "assignedWaiterName": "Nadia Kusuma",
+      "calledAt": null,
+      "createdAt": "2026-12-26T12:45:00.000Z",
+      "updatedAt": "2026-12-26T12:45:00.000Z",
+      "items": [
+        {
+          "id": "ord-087-item-1",
+          "productId": "prod-1",
+          "productName": "Nasi Goreng Kampung Kala",
+          "unitPrice": 54000,
+          "quantity": 2,
+          "subtotal": 108000,
+          "notes": ""
+        },
+        {
+          "id": "ord-087-item-2",
+          "productId": "prod-9",
+          "productName": "Kopi Tubruk Single Origin",
+          "unitPrice": 26000,
+          "quantity": 2,
+          "subtotal": 52000,
+          "notes": ""
+        }
+      ],
+      "payment": {
+        "id": "pay-ord-087",
+        "orderId": "ord-087",
+        "invoiceNumber": "INV-20261225-0087",
+        "method": "ewallet",
+        "amount": 184800,
+        "status": "paid",
+        "qrisReference": null,
+        "qrisPayload": null,
+        "expiresAt": null,
+        "paidAt": "2026-12-26T12:45:00.000Z",
+        "createdAt": "2026-12-26T12:45:00.000Z",
+        "updatedAt": "2026-12-26T12:45:00.000Z"
+      },
+      "statusHistory": [
+        {
+          "id": "hist-ord-087-1",
+          "orderId": "ord-087",
+          "fromStatus": null,
+          "toStatus": "completed",
+          "changedByName": "Sistem Pembayaran QR",
+          "changedByRole": "system",
+          "note": "Pesanan dibuat dari scan QR meja",
+          "createdAt": "2026-12-26T12:45:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "ord-086",
+      "orderNumber": "ORD-20261224-0086",
+      "queueNumber": "A021",
+      "source": "cashier",
+      "orderType": "takeaway",
+      "tableId": null,
+      "tableNumber": null,
+      "tableToken": null,
+      "customerName": "Bapak Arif",
+      "notes": "",
+      "orderStatus": "completed",
+      "paymentStatus": "paid",
+      "subtotal": 280000,
+      "taxAmount": 28000,
+      "serviceCharge": 0,
+      "totalAmount": 308000,
+      "assignedWaiterId": "usr-waiter-2",
+      "assignedWaiterName": "Bima Saputra",
+      "calledAt": null,
+      "createdAt": "2026-12-25T16:10:00.000Z",
+      "updatedAt": "2026-12-25T16:10:00.000Z",
+      "items": [
+        {
+          "id": "ord-086-item-1",
+          "productId": "prod-2",
+          "productName": "Rendang Daging Melati",
+          "unitPrice": 78000,
+          "quantity": 2,
+          "subtotal": 156000,
+          "notes": ""
+        },
+        {
+          "id": "ord-086-item-2",
+          "productId": "prod-7",
+          "productName": "Lumpia Semarang Rebung",
+          "unitPrice": 34000,
+          "quantity": 2,
+          "subtotal": 68000,
+          "notes": ""
+        },
+        {
+          "id": "ord-086-item-3",
+          "productId": "prod-11",
+          "productName": "Wedang Uwuh Hangat",
+          "unitPrice": 28000,
+          "quantity": 2,
+          "subtotal": 56000,
+          "notes": ""
+        }
+      ],
+      "payment": {
+        "id": "pay-ord-086",
+        "orderId": "ord-086",
+        "invoiceNumber": "INV-20261224-0086",
+        "method": "cash",
+        "amount": 308000,
+        "status": "paid",
+        "qrisReference": null,
+        "qrisPayload": null,
+        "expiresAt": null,
+        "paidAt": "2026-12-25T16:10:00.000Z",
+        "createdAt": "2026-12-25T16:10:00.000Z",
+        "updatedAt": "2026-12-25T16:10:00.000Z"
+      },
+      "statusHistory": [
+        {
+          "id": "hist-ord-086-1",
+          "orderId": "ord-086",
+          "fromStatus": null,
+          "toStatus": "completed",
+          "changedByName": "Bima Saputra",
+          "changedByRole": "waiter",
+          "note": "Pesanan walk-in dibuat dari POS kasir",
+          "createdAt": "2026-12-25T16:10:00.000Z"
+        }
+      ]
+    },
+    {
+      "id": "ord-085",
+      "orderNumber": "ORD-20261223-0085",
+      "queueNumber": "A019",
+      "source": "qr",
+      "orderType": "dine_in",
+      "tableId": "tbl-04",
+      "tableNumber": "04",
+      "tableToken": "KR-04-D28B1F",
+      "customerName": "Lina Kartika",
+      "notes": "",
+      "orderStatus": "completed",
+      "paymentStatus": "paid",
+      "subtotal": 166000,
+      "taxAmount": 17430,
+      "serviceCharge": 8300,
+      "totalAmount": 191730,
+      "assignedWaiterId": "usr-waiter-1",
+      "assignedWaiterName": "Nadia Kusuma",
+      "calledAt": null,
+      "createdAt": "2026-12-24T14:00:00.000Z",
+      "updatedAt": "2026-12-24T14:00:00.000Z",
+      "items": [
+        {
+          "id": "ord-085-item-1",
+          "productId": "prod-1",
+          "productName": "Nasi Goreng Kampung Kala",
+          "unitPrice": 54000,
+          "quantity": 1,
+          "subtotal": 54000,
+          "notes": ""
+        },
+        {
+          "id": "ord-085-item-2",
+          "productId": "prod-3",
+          "productName": "Mie Goreng Tek-Tek Jawa",
+          "unitPrice": 48000,
+          "quantity": 1,
+          "subtotal": 48000,
+          "notes": ""
+        },
+        {
+          "id": "ord-085-item-3",
+          "productId": "prod-8",
+          "productName": "Es Kopi Susu Gula Aren",
+          "unitPrice": 32000,
+          "quantity": 2,
+          "subtotal": 64000,
+          "notes": ""
+        }
+      ],
+      "payment": {
+        "id": "pay-ord-085",
+        "orderId": "ord-085",
+        "invoiceNumber": "INV-20261223-0085",
+        "method": "qris",
+        "amount": 191730,
+        "status": "paid",
+        "qrisReference": "QRIS-INV-20261223-0085",
+        "qrisPayload": "00020101021226620014ID.KALARASA.WWW011893600503000008987454081917305802ID",
+        "expiresAt": null,
+        "paidAt": "2026-12-24T14:00:00.000Z",
+        "createdAt": "2026-12-24T14:00:00.000Z",
+        "updatedAt": "2026-12-24T14:00:00.000Z"
+      },
+      "statusHistory": [
+        {
+          "id": "hist-ord-085-1",
+          "orderId": "ord-085",
+          "fromStatus": null,
+          "toStatus": "completed",
+          "changedByName": "Sistem Pembayaran QR",
+          "changedByRole": "system",
+          "note": "Pesanan dibuat dari scan QR meja",
+          "createdAt": "2026-12-24T14:00:00.000Z"
+        }
+      ]
+    }
+  ],
+  "payments": [
+    {
+      "id": "pay-298a9d55e489",
+      "orderId": "ord-ba1514cf5ffc",
+      "invoiceNumber": "INV-20261230-0107",
+      "method": "cash",
+      "amount": 147840,
+      "status": "paid",
+      "qrisReference": null,
+      "qrisPayload": null,
+      "expiresAt": null,
+      "paidAt": "2026-12-30T02:16:56.687Z",
+      "createdAt": "2026-12-30T02:16:56.687Z",
+      "updatedAt": "2026-12-30T02:16:56.687Z"
+    },
+    {
+      "id": "pay-8a17c024cb81",
+      "orderId": "ord-2349fddd705a",
+      "invoiceNumber": "INV-20261230-0106",
+      "method": "qris",
+      "amount": 32340,
+      "status": "paid",
+      "qrisReference": "QRIS-INV-20261230-0106",
+      "qrisPayload": "00020101021226620014ID.KALARASA.WWW01189360050300000898745408323405802ID",
+      "expiresAt": "2026-12-30T02:22:53.272Z",
+      "paidAt": "2026-12-30T02:12:57.470Z",
+      "createdAt": "2026-12-30T02:12:46.606Z",
+      "updatedAt": "2026-12-30T02:12:57.470Z"
+    },
+    {
+      "id": "pay-ord-101",
+      "orderId": "ord-101",
+      "invoiceNumber": "INV-20261229-0101",
+      "method": "qris",
+      "amount": 198660,
+      "status": "paid",
+      "qrisReference": "QRIS-INV-20261229-0101",
+      "qrisPayload": "00020101021226620014ID.KALARASA.WWW011893600503000008987454081986605802ID",
+      "expiresAt": null,
+      "paidAt": "2026-12-30T01:48:27.657Z",
+      "createdAt": "2026-12-30T01:48:27.657Z",
+      "updatedAt": "2026-12-30T01:48:27.657Z"
+    },
+    {
+      "id": "pay-ord-102",
+      "orderId": "ord-102",
+      "invoiceNumber": "INV-20261229-0102",
+      "method": "card",
+      "amount": 200970,
+      "status": "paid",
+      "qrisReference": null,
+      "qrisPayload": null,
+      "expiresAt": null,
+      "paidAt": "2026-12-30T01:53:27.657Z",
+      "createdAt": "2026-12-30T01:53:27.657Z",
+      "updatedAt": "2026-12-30T01:53:27.657Z"
+    },
+    {
+      "id": "pay-ord-103",
+      "orderId": "ord-103",
+      "invoiceNumber": "INV-20261229-0103",
+      "method": "qris",
+      "amount": 154770,
+      "status": "paid",
+      "qrisReference": "QRIS-INV-20261229-0103",
+      "qrisPayload": "00020101021226620014ID.KALARASA.WWW011893600503000008987454081547705802ID",
+      "expiresAt": null,
+      "paidAt": "2026-12-30T01:59:27.657Z",
+      "createdAt": "2026-12-30T01:59:27.657Z",
+      "updatedAt": "2026-12-30T01:59:27.657Z"
+    },
+    {
+      "id": "pay-ord-104",
+      "orderId": "ord-104",
+      "invoiceNumber": "INV-20261229-0104",
+      "method": "qris",
+      "amount": 138600,
+      "status": "paid",
+      "qrisReference": "QRIS-INV-20261229-0104",
+      "qrisPayload": "00020101021226620014ID.KALARASA.WWW011893600503000008987454081386005802ID",
+      "expiresAt": null,
+      "paidAt": "2026-12-30T02:03:27.657Z",
+      "createdAt": "2026-12-30T02:03:27.657Z",
+      "updatedAt": "2026-12-30T02:03:27.657Z"
+    },
+    {
+      "id": "pay-ord-105",
+      "orderId": "ord-105",
+      "invoiceNumber": "INV-20261229-0105",
+      "method": "cash",
+      "amount": 147400,
+      "status": "paid",
+      "qrisReference": null,
+      "qrisPayload": null,
+      "expiresAt": null,
+      "paidAt": "2026-12-30T02:05:27.657Z",
+      "createdAt": "2026-12-30T02:05:27.657Z",
+      "updatedAt": "2026-12-30T02:05:27.657Z"
+    },
+    {
+      "id": "pay-ord-095",
+      "orderId": "ord-095",
+      "invoiceNumber": "INV-20261229-0095",
+      "method": "qris",
+      "amount": 254100,
+      "status": "paid",
+      "qrisReference": "QRIS-INV-20261229-0095",
+      "qrisPayload": "00020101021226620014ID.KALARASA.WWW011893600503000008987454082541005802ID",
+      "expiresAt": null,
+      "paidAt": "2026-12-30T01:18:27.657Z",
+      "createdAt": "2026-12-30T01:18:27.657Z",
+      "updatedAt": "2026-12-30T01:18:27.657Z"
+    },
+    {
+      "id": "pay-ord-094",
+      "orderId": "ord-094",
+      "invoiceNumber": "INV-20261229-0094",
+      "method": "cash",
+      "amount": 189200,
+      "status": "paid",
+      "qrisReference": null,
+      "qrisPayload": null,
+      "expiresAt": null,
+      "paidAt": "2026-12-30T00:41:27.657Z",
+      "createdAt": "2026-12-30T00:41:27.657Z",
+      "updatedAt": "2026-12-30T00:41:27.657Z"
+    },
+    {
+      "id": "pay-ord-090",
+      "orderId": "ord-090",
+      "invoiceNumber": "INV-20261228-0090",
+      "method": "qris",
+      "amount": 565950,
+      "status": "paid",
+      "qrisReference": "QRIS-INV-20261228-0090",
+      "qrisPayload": "00020101021226620014ID.KALARASA.WWW011893600503000008987454085659505802ID",
+      "expiresAt": null,
+      "paidAt": "2026-12-29T19:15:00.000Z",
+      "createdAt": "2026-12-29T19:15:00.000Z",
+      "updatedAt": "2026-12-29T19:15:00.000Z"
+    },
+    {
+      "id": "pay-ord-089",
+      "orderId": "ord-089",
+      "invoiceNumber": "INV-20261227-0089",
+      "method": "card",
+      "amount": 616770,
+      "status": "paid",
+      "qrisReference": null,
+      "qrisPayload": null,
+      "expiresAt": null,
+      "paidAt": "2026-12-28T13:30:00.000Z",
+      "createdAt": "2026-12-28T13:30:00.000Z",
+      "updatedAt": "2026-12-28T13:30:00.000Z"
+    },
+    {
+      "id": "pay-ord-088",
+      "orderId": "ord-088",
+      "invoiceNumber": "INV-20261226-0088",
+      "method": "qris",
+      "amount": 228690,
+      "status": "paid",
+      "qrisReference": "QRIS-INV-20261226-0088",
+      "qrisPayload": "00020101021226620014ID.KALARASA.WWW011893600503000008987454082286905802ID",
+      "expiresAt": null,
+      "paidAt": "2026-12-27T18:20:00.000Z",
+      "createdAt": "2026-12-27T18:20:00.000Z",
+      "updatedAt": "2026-12-27T18:20:00.000Z"
+    },
+    {
+      "id": "pay-ord-087",
+      "orderId": "ord-087",
+      "invoiceNumber": "INV-20261225-0087",
+      "method": "ewallet",
+      "amount": 184800,
+      "status": "paid",
+      "qrisReference": null,
+      "qrisPayload": null,
+      "expiresAt": null,
+      "paidAt": "2026-12-26T12:45:00.000Z",
+      "createdAt": "2026-12-26T12:45:00.000Z",
+      "updatedAt": "2026-12-26T12:45:00.000Z"
+    },
+    {
+      "id": "pay-ord-086",
+      "orderId": "ord-086",
+      "invoiceNumber": "INV-20261224-0086",
+      "method": "cash",
+      "amount": 308000,
+      "status": "paid",
+      "qrisReference": null,
+      "qrisPayload": null,
+      "expiresAt": null,
+      "paidAt": "2026-12-25T16:10:00.000Z",
+      "createdAt": "2026-12-25T16:10:00.000Z",
+      "updatedAt": "2026-12-25T16:10:00.000Z"
+    },
+    {
+      "id": "pay-ord-085",
+      "orderId": "ord-085",
+      "invoiceNumber": "INV-20261223-0085",
+      "method": "qris",
+      "amount": 191730,
+      "status": "paid",
+      "qrisReference": "QRIS-INV-20261223-0085",
+      "qrisPayload": "00020101021226620014ID.KALARASA.WWW011893600503000008987454081917305802ID",
+      "expiresAt": null,
+      "paidAt": "2026-12-24T14:00:00.000Z",
+      "createdAt": "2026-12-24T14:00:00.000Z",
+      "updatedAt": "2026-12-24T14:00:00.000Z"
+    }
+  ],
+  "paymentWebhooks": [
+    {
+      "id": "wh-3e42229313",
+      "paymentId": "pay-8a17c024cb81",
+      "idempotencyKey": "idem-INV-20261230-0106-paid",
+      "eventType": "payment.settled",
+      "signatureValid": true,
+      "payloadSummary": "QRIS INV-20261230-0106 lunas Rp 32.340",
+      "duplicateIgnored": false,
+      "processedAt": "2026-12-30T02:12:57.470Z"
+    },
+    {
+      "id": "wh-5f03a7b186",
+      "paymentId": "pay-8a17c024cb81",
+      "idempotencyKey": "idem-INV-20261230-0106-failed",
+      "eventType": "payment.failed",
+      "signatureValid": true,
+      "payloadSummary": "INV-20261230-0106 berstatus failed",
+      "duplicateIgnored": false,
+      "processedAt": "2026-12-30T02:12:50.919Z"
+    },
+    {
+      "id": "wh-ord-101",
+      "paymentId": "pay-ord-101",
+      "idempotencyKey": "idem-INV-20261229-0101",
+      "eventType": "payment.settled",
+      "signatureValid": true,
+      "payloadSummary": "QRIS INV-20261229-0101 lunas Rp 198.660",
+      "duplicateIgnored": false,
+      "processedAt": "2026-12-30T01:48:27.657Z"
+    },
+    {
+      "id": "wh-ord-103",
+      "paymentId": "pay-ord-103",
+      "idempotencyKey": "idem-INV-20261229-0103",
+      "eventType": "payment.settled",
+      "signatureValid": true,
+      "payloadSummary": "QRIS INV-20261229-0103 lunas Rp 154.770",
+      "duplicateIgnored": false,
+      "processedAt": "2026-12-30T01:59:27.657Z"
+    },
+    {
+      "id": "wh-ord-104",
+      "paymentId": "pay-ord-104",
+      "idempotencyKey": "idem-INV-20261229-0104",
+      "eventType": "payment.settled",
+      "signatureValid": true,
+      "payloadSummary": "QRIS INV-20261229-0104 lunas Rp 138.600",
+      "duplicateIgnored": false,
+      "processedAt": "2026-12-30T02:03:27.657Z"
+    },
+    {
+      "id": "wh-ord-095",
+      "paymentId": "pay-ord-095",
+      "idempotencyKey": "idem-INV-20261229-0095",
+      "eventType": "payment.settled",
+      "signatureValid": true,
+      "payloadSummary": "QRIS INV-20261229-0095 lunas Rp 254.100",
+      "duplicateIgnored": false,
+      "processedAt": "2026-12-30T01:18:27.657Z"
+    },
+    {
+      "id": "wh-ord-090",
+      "paymentId": "pay-ord-090",
+      "idempotencyKey": "idem-INV-20261228-0090",
+      "eventType": "payment.settled",
+      "signatureValid": true,
+      "payloadSummary": "QRIS INV-20261228-0090 lunas Rp 565.950",
+      "duplicateIgnored": false,
+      "processedAt": "2026-12-29T19:15:00.000Z"
+    },
+    {
+      "id": "wh-ord-088",
+      "paymentId": "pay-ord-088",
+      "idempotencyKey": "idem-INV-20261226-0088",
+      "eventType": "payment.settled",
+      "signatureValid": true,
+      "payloadSummary": "QRIS INV-20261226-0088 lunas Rp 228.690",
+      "duplicateIgnored": false,
+      "processedAt": "2026-12-27T18:20:00.000Z"
+    },
+    {
+      "id": "wh-ord-085",
+      "paymentId": "pay-ord-085",
+      "idempotencyKey": "idem-INV-20261223-0085",
+      "eventType": "payment.settled",
+      "signatureValid": true,
+      "payloadSummary": "QRIS INV-20261223-0085 lunas Rp 191.730",
+      "duplicateIgnored": false,
+      "processedAt": "2026-12-24T14:00:00.000Z"
+    }
+  ],
+  "sequence": {
+    "queue": 18,
+    "order": 107,
+    "invoice": 107
+  },
+  "lastResetDate": "2026-12-30"
+}
