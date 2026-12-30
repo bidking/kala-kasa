@@ -1,0 +1,6 @@
+{
+  "name": "Kala Rasa — QR Ordering & POS System",
+  "description": "Sistem pemesanan QR meja, POS pelayan/kasir, layar antrean TV restoran, Kitchen Display System (KDS), dan Backoffice Admin realtime untuk satu restoran.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
