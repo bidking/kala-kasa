@@ -4,11 +4,11 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "tsx backend/server.ts",
+    "dev": "tsx server.ts",
     "build": "vite build",
-    "start": "node backend/server.ts",
+    "start": "node server.ts",
     "preview": "vite preview",
-    "clean": "rm -rf dist frontend/dist",
+    "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit"
   },
   "dependencies": {
@@ -21,7 +21,6 @@
     "dotenv": "^17.2.3",
     "express": "^4.21.2",
     "lucide-react": "^0.546.0",
-    "midtrans-client": "^1.4.3",
     "qrcode": "^1.5.4",
     "react": "^19.0.1",
     "react-dom": "^19.0.1",

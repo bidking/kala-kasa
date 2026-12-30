@@ -4,21 +4,12 @@ import fs from 'fs';
 import path from 'path';
 import {defineConfig} from 'vite';
 
-const frontendDir = path.resolve(__dirname, 'frontend');
-const distDir = path.resolve(__dirname, 'dist');
-
 export default defineConfig(() => {
   return {
-    root: frontendDir,
-    publicDir: path.resolve(frontendDir, 'public'),
-    build: {
-      outDir: distDir,
-      emptyOutDir: true,
-    },
     plugins: [
       react(),
       tailwindcss(),
-      // Copies frontend/src/assets into dist/src/assets so root-relative URLs like
+      // Copies src/assets into dist/ so root-relative URLs like
       // "/src/assets/images/..." (e.g. generate_image output) still resolve
       // in production builds. Do not remove.
       {
@@ -28,7 +19,8 @@ export default defineConfig(() => {
           if (error) {
             return;
           }
-          const srcAssets = path.resolve(frontendDir, 'src/assets');
+          const distDir = path.resolve(__dirname, 'dist');
+          const srcAssets = path.resolve(__dirname, 'src/assets');
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
@@ -44,7 +36,7 @@ export default defineConfig(() => {
     resolve: {
       dedupe: ['react', 'react-dom'],
       alias: {
-        '@': frontendDir,
+        '@': path.resolve(__dirname, '.'),
       },
     },
     server: {
