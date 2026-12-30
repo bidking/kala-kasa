@@ -31,6 +31,14 @@ class KitchenController extends Controller
         return response()->json(['order' => ApiTransformer::order($order)]);
     }
 
+    public function call(string $id): JsonResponse
+    {
+        $order = Order::query()->findOrFail($id);
+        $order->forceFill(['called_at' => now()])->save();
+
+        return response()->json(['order' => ApiTransformer::order($order)]);
+    }
+
     public function updateStatus(Request $request, string $id): JsonResponse
     {
         $data = $request->validate([

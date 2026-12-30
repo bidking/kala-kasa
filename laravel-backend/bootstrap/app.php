@@ -19,12 +19,13 @@ return Application::configure(basePath: dirname(__DIR__))
             'role' => EnsureRole::class,
         ]);
 
-        // Ensure API requests always return JSON even when Accept header is missing
-        $middleware->shouldRenderJsonWhen(
-            fn (Request $request, \Throwable $e): bool => $request->is('api/*') || $request->expectsJson()
-        );
     })
     ->withExceptions(function (Exceptions $exceptions): void {
+        // Ensure API requests always return JSON even when Accept header is missing
+        $exceptions->shouldRenderJsonWhen(
+            fn (Request $request, \Throwable $e): bool => $request->is('api/*') || $request->expectsJson()
+        );
+
         // Never leak stack traces or payment secrets in production API responses
     })
     ->create();

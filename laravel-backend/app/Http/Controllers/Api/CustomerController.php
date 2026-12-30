@@ -56,6 +56,15 @@ class CustomerController extends Controller
         ]);
     }
 
+    public function tables(): JsonResponse
+    {
+        $tables = RestaurantTable::query()->orderBy('number')->get();
+
+        return response()->json([
+            'tables' => $tables->map(fn ($table) => ApiTransformer::table($table)),
+        ]);
+    }
+
     public function tableMenu(string $token): JsonResponse
     {
         $table = RestaurantTable::query()->where('qr_token', $token)->first();

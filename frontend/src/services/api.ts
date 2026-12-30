@@ -80,7 +80,9 @@ export const restaurantApi = {
     return data.tables;
   },
   async getTableByToken(token: string): Promise<RestaurantTable> {
-    const { data } = await apiClient.get<{ table: RestaurantTable }>(`/api/tables/by-token/${encodeURIComponent(token)}`);
+    const { data } = await apiClient.get<{ table: RestaurantTable }>(
+      `/api/tables/${encodeURIComponent(token)}/menu`
+    );
     return data.table;
   },
 
@@ -123,12 +125,27 @@ export const restaurantApi = {
     snap: PublicSnapPayload | null;
     duplicateIgnored?: boolean;
   }> {
-    const { data } = await apiClient.post('/api/orders', payload);
-    return data;
+    const request = {
+      order_type: payload.orderType,
+      table_token: payload.tableToken ?? undefined,
+      table_id: payload.tableId ? Number(payload.tableId) : undefined,
+      customer_name: payload.customerName,
+      notes: payload.notes,
+      payment_method: payload.paymentMethod,
+      idempotency_key: payload.idempotencyKey,
+      items: payload.items.map((item) => ({
+        product_id: Number(item.productId),
+        quantity: item.quantity,
+        notes: item.notes,
+      })),
+    };
+    const endpoint = payload.source === 'qr' ? '/api/customer/orders' : '/api/waiter/orders';
+    const { data } = await apiClient.post(endpoint, request);
+    return { ...data, snap: data.snap ?? null };
   },
   async getOrderByNumber(orderNumber: string): Promise<Order> {
     const { data } = await apiClient.get<{ order: Order }>(
-      `/api/orders/number/${encodeURIComponent(orderNumber)}`
+      `/api/customer/orders/${encodeURIComponent(orderNumber)}`
     );
     return data.order;
   },
@@ -143,14 +160,17 @@ export const restaurantApi = {
     });
     return data;
   },
-  async retryOrderPayment(orderId: string): Promise<{
+  async retryOrderPayment(orderNumber: string, paymentMethod: PaymentMethod): Promise<{
     order: Order;
     payment: Payment;
     snap: PublicSnapPayload | null;
     alreadyPaid?: boolean;
     message?: string;
   }> {
-    const { data } = await apiClient.post(`/api/orders/${orderId}/retry-payment`);
+    const { data } = await apiClient.post(
+      `/api/customer/orders/${encodeURIComponent(orderNumber)}/payments`,
+      { payment_method: paymentMethod }
+    );
     return data;
   },
   async cancelOrderPayment(orderId: string): Promise<Order> {
@@ -164,11 +184,11 @@ export const restaurantApi = {
     status?: string;
     includeAwaiting?: boolean;
   }): Promise<Order[]> {
-    const { data } = await apiClient.get<{ orders: Order[] }>('/api/orders', { params });
+    const { data } = await apiClient.get<{ orders: Order[] }>('/api/waiter/orders', { params });
     return data.orders;
   },
   async getOrderById(id: string): Promise<Order> {
-    const { data } = await apiClient.get<{ order: Order }>(`/api/orders/${id}`);
+    const { data } = await apiClient.get<{ order: Order }>(`/api/waiter/orders/${id}`);
     return data.order;
   },
   async getKitchenOrders(): Promise<Order[]> {
@@ -176,15 +196,22 @@ export const restaurantApi = {
     return data.orders;
   },
   async assignOrder(id: string): Promise<Order> {
-    const { data } = await apiClient.post<{ order: Order }>(`/api/orders/${id}/assign`);
+    const { data } = await apiClient.patch<{ order: Order }>(`/api/waiter/orders/${id}/assign`);
     return data.order;
   },
-  async callOrder(id: string): Promise<Order> {
-    const { data } = await apiClient.post<{ order: Order }>(`/api/orders/${id}/call`);
+  async callOrder(id: string, role: 'waiter' | 'kitchen' = 'waiter'): Promise<Order> {
+    const { data } = await apiClient.post<{ order: Order }>(`/api/${role}/orders/${id}/call`);
     return data.order;
   },
   async updateOrderStatus(id: string, status: OrderStatus, note?: string): Promise<Order> {
-    const { data } = await apiClient.patch<{ order: Order }>(`/api/orders/${id}/status`, {
+    const { data } = await apiClient.patch<{ order: Order }>(`/api/waiter/orders/${id}/status`, {
+      status,
+      note,
+    });
+    return data.order;
+  },
+  async updateKitchenOrderStatus(id: string, status: OrderStatus, note?: string): Promise<Order> {
+    const { data } = await apiClient.patch<{ order: Order }>(`/api/kitchen/orders/${id}/status`, {
       status,
       note,
     });

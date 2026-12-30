@@ -340,7 +340,7 @@ export const CustomerCheckoutPage: React.FC = () => {
     setError(null);
     setStatusNotice(null);
     try {
-      const result = await restaurantApi.retryOrderPayment(pendingOrder.id);
+      const result = await restaurantApi.retryOrderPayment(pendingOrder.orderNumber, paymentMethod);
       setPendingOrder(result.order);
       setPendingPayment(result.payment);
       setActiveSnap(result.snap);

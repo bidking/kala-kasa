@@ -99,7 +99,7 @@ const KitchenBoardContent: React.FC = () => {
   const handleTransition = async (order: Order, nextStatus: OrderStatus) => {
     setBusyId(order.id);
     try {
-      const updated = await restaurantApi.updateOrderStatus(
+      const updated = await restaurantApi.updateKitchenOrderStatus(
         order.id,
         nextStatus,
         nextStatus === 'processing'
@@ -124,7 +124,7 @@ const KitchenBoardContent: React.FC = () => {
   const handleCall = async (order: Order) => {
     setBusyId(order.id);
     try {
-      await restaurantApi.callOrder(order.id);
+      await restaurantApi.callOrder(order.id, 'kitchen');
       pushToast({
         title: `Panggilan ulang ${order.queueNumber} dikirim ke Layar TV`,
         tone: 'success',

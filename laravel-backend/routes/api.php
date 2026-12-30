@@ -24,6 +24,7 @@ Route::prefix('auth')->group(function () {
 // Public Customer QR Ordering & TV Display
 Route::get('/menu', [CustomerController::class, 'menu']);
 Route::get('/categories', [CustomerController::class, 'categories']);
+Route::get('/tables', [CustomerController::class, 'tables']);
 Route::get('/tables/{token}/menu', [CustomerController::class, 'tableMenu']);
 Route::post('/customer/orders', [CustomerController::class, 'storeOrder']);
 Route::get('/customer/orders/{orderNumber}', [CustomerController::class, 'showOrder']);
@@ -43,6 +44,7 @@ Route::prefix('waiter')->middleware(['auth:sanctum', 'role:waiter,admin'])->grou
     Route::get('/orders', [WaiterController::class, 'orders']);
     Route::get('/orders/{id}', [WaiterController::class, 'show']);
     Route::post('/orders', [WaiterController::class, 'store']);
+    Route::post('/orders/{id}/call', [WaiterController::class, 'call']);
     Route::patch('/orders/{id}/assign', [WaiterController::class, 'assign']);
     Route::patch('/orders/{id}/status', [WaiterController::class, 'updateStatus']);
     Route::post('/orders/{id}/deliver', [WaiterController::class, 'deliver']);
@@ -52,6 +54,7 @@ Route::prefix('waiter')->middleware(['auth:sanctum', 'role:waiter,admin'])->grou
 Route::prefix('kitchen')->middleware(['auth:sanctum', 'role:kitchen,admin'])->group(function () {
     Route::get('/orders', [KitchenController::class, 'orders']);
     Route::get('/orders/{id}', [KitchenController::class, 'show']);
+    Route::post('/orders/{id}/call', [KitchenController::class, 'call']);
     Route::patch('/orders/{id}/status', [KitchenController::class, 'updateStatus']);
 });
 
