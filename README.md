@@ -1,56 +1,97 @@
-# Kala Rasa — QR Ordering & POS System
+# Kala Rasa — QR Ordering & POS
 
-Struktur direktori sudah dipisahkan agar **Frontend** dapat di-deploy langsung ke **Vercel** dan **Backend** ke **VPS**.
+Aplikasi pemesanan QR dan POS restoran. Runtime utama saat ini memakai **React + Vite** untuk frontend dan **Laravel 12** untuk API. Folder Express lama masih ada di repository sebagai kode migrasi/legacy.
 
-```text
-├── frontend/          # Deploy ke Vercel (Root Directory: frontend)
-│   ├── index.html
-│   ├── public/
-│   ├── src/           # React 19 + TypeScript + Tailwind (semua 5 modul UI)
-│   ├── vercel.json    # Rewrite SPA & header keamanan
-│   ├── vite.config.ts
-│   ├── tsconfig.json
-│   ├── package.json
-│   └── .env.example
-├── backend/           # Deploy ke VPS (berdiri sendiri)
-│   ├── server.ts      # Express API + WebSocket (/ws) + Webhook Midtrans
-│   ├── store.ts       # Penyimpanan JSON (backend/data/store.json)
-│   ├── services/      # Integrasi Midtrans Snap & Core API
-│   ├── types/         # Salinan domain.ts agar backend mandiri di VPS
-│   ├── data/
-│   ├── tsconfig.json
-│   ├── package.json
-│   └── .env.example
-├── docs/              # Referensi desain (Google Stitch)
-├── package.json       # Runner lokal gabungan (dev & build di port 3000)
-├── vite.config.ts
-└── tsconfig.json
+## Struktur repository
+
+| Folder/file | Isi |
+|---|---|
+| `frontend/` | React 19, TypeScript, Tailwind CSS, Vite, dan konfigurasi URL API frontend. |
+| `laravel-backend/` | Laravel 12 API, autentikasi Sanctum, MySQL, Midtrans, dan Laravel Reverb. |
+| `backend/` | Backend Node.js/Express lama; bukan API Laravel yang dipakai oleh setup lokal di bawah. |
+| `src/`, `server.ts`, `public/`, `index.html`, `package.json` di root | Artefak aplikasi/runner lama yang masih tersimpan di repository. Untuk menjalankan aplikasi sekarang, gunakan folder `frontend/` dan `laravel-backend/`. |
+| `docs/` | Catatan migrasi, struktur proyek, dan diagram arsitektur. |
+
+Rincian struktur ada di [docs/PROJECT_STRUCTURE.md](docs/PROJECT_STRUCTURE.md). Flowchart di bawah juga tersedia sebagai [file draw.io yang bisa diedit](docs/diagrams/kala-rasa-flow.drawio).
+
+```mermaid
+flowchart LR
+    U[Pengguna / Browser] --> FE[Frontend React + Vite\n:5173]
+    FE -->|HTTP API| API[Laravel API\nSanctum :8000]
+    API <--> |baca / tulis| DB[(MySQL :3306)]
+    API -->|Snap / status| MT[Midtrans]
+    MT -.->|webhook| API
+    API -->|broadcast| RV[Laravel Reverb :8080]
+    RV -.->|perlu integrasi client frontend| FE
 ```
 
-## Deploy Frontend ke Vercel
-1. Import repository ke Vercel.
-2. Atur **Root Directory** ke `frontend`.
-3. Isi Environment Variables sesuai `frontend/.env.example`:
-   - `VITE_API_BASE_URL` (contoh: `https://api.domain-anda.com`)
-   - `VITE_WS_URL` (contoh: `wss://api.domain-anda.com/ws`)
-   - `VITE_MIDTRANS_CLIENT_KEY` (Public Client Key saja)
-   - `VITE_MIDTRANS_IS_PRODUCTION` (`false` untuk Sandbox, `true` untuk Production)
-4. Deploy. `frontend/vercel.json` otomatis menangani rewrite SPA.
+Catatan realtime: Laravel dikonfigurasi untuk Reverb, sementara `frontend/src/services/realtime.ts` saat ini membaca `VITE_WS_URL` (kosong pada `.env.example`). Jadi koneksi frontend ke Reverb belum otomatis aktif hanya dengan menjalankan tiga layanan di atas.
 
-## Deploy Backend ke VPS
-1. Salin folder `backend/` ke VPS (membutuhkan Node.js 22+ agar `node server.ts` berjalan langsung).
-2. Salin `backend/.env.example` menjadi `backend/.env` dan lengkapi nilainya, termasuk `CORS_ORIGIN` (domain Vercel) dan kredensial Midtrans.
-3. Jalankan:
-   ```bash
-   cd backend
-   npm install
-   npm start
-   ```
-4. Arahkan reverse proxy (Nginx) HTTPS ke port `3000` dengan dukungan upgrade WebSocket pada path `/ws`, lalu daftarkan `https://api.domain-anda.com/api/webhooks/midtrans` sebagai **Payment Notification URL** di Midtrans Dashboard.
+## Prasyarat
 
-## Jalankan Lokal (Gabungan)
-```bash
+- PHP 8.2 atau lebih baru, Composer, dan ekstensi PHP yang dibutuhkan Laravel.
+- Node.js dan npm.
+- MySQL yang aktif.
+- Kredensial Midtrans Sandbox bila ingin mencoba alur pembayaran.
+
+## Menjalankan lokal di Windows PowerShell
+
+### 1. Siapkan Laravel API
+
+```powershell
+cd laravel-backend
+Copy-Item .env.example .env # jalankan hanya jika file .env belum ada
+composer install
+php artisan key:generate
+```
+
+Atur koneksi MySQL di `laravel-backend/.env` (`DB_HOST`, `DB_PORT`, `DB_DATABASE`, `DB_USERNAME`, `DB_PASSWORD`). Buat database `kala_rasa`, lalu jalankan:
+
+```powershell
+php artisan migrate --seed
+php artisan serve --host=127.0.0.1 --port=8000
+```
+
+Biarkan terminal ini tetap berjalan. API tersedia di `http://127.0.0.1:8000`.
+
+### 2. Jalankan Laravel Reverb
+
+Buka terminal PowerShell kedua:
+
+```powershell
+cd laravel-backend
+php artisan reverb:start --host=127.0.0.1 --port=8080
+```
+
+Reverb diperlukan untuk broadcast realtime. Biarkan terminal ini tetap berjalan.
+
+### 3. Jalankan frontend
+
+Buka terminal PowerShell ketiga:
+
+```powershell
+cd frontend
+Copy-Item .env.example .env # jalankan hanya jika file .env belum ada
 npm install
-npm run dev
+npm run dev -- --host 127.0.0.1
 ```
-> Catatan: Bila mengubah tipe data bersama, samakan `frontend/src/types/domain.ts` dan `backend/types/domain.ts`.
+
+Buka `http://127.0.0.1:5173`. Pastikan `VITE_API_BASE_URL` di `frontend/.env` menunjuk ke `http://127.0.0.1:8000`.
+
+Jika PowerShell belum mengenali `node` atau `npm`, instal Node.js lalu buka terminal baru. Jika Node sudah terpasang tetapi belum masuk `PATH`, jalankan Vite dengan path executable Node, misalnya:
+
+```powershell
+& 'C:\Program Files\nodejs\node.exe' .\node_modules\vite\bin\vite.js --host 127.0.0.1
+```
+
+### Menghentikan dan menjalankan ulang
+
+Tekan `Ctrl+C` di terminal layanan yang ingin dihentikan. Untuk menjalankan ulang, ulangi perintah layanan di terminal tersebut. Jalankan maksimal satu proses Vite untuk project ini pada port `5173`.
+
+## Konfigurasi rahasia
+
+Simpan konfigurasi lokal dalam `.env` masing-masing folder. File `.env` dan kredensial Midtrans tidak boleh dimasukkan ke Git. Gunakan `MIDTRANS_IS_PRODUCTION=false` untuk Sandbox dan isi `MIDTRANS_SERVER_KEY`, `MIDTRANS_CLIENT_KEY`, serta nilai terkait hanya dengan kredensial milik akun Anda. Nilai dalam `.env.example` adalah contoh lokal.
+
+## Deploy
+
+Deploy frontend dan Laravel API secara terpisah. Atur URL API, CORS, database, Reverb/WSS, dan kredensial Midtrans sesuai domain serta environment deploy. Folder Express `backend/` tidak menjadi pengganti deploy Laravel pada konfigurasi sekarang. Lihat [catatan migrasi Laravel](docs/LARAVEL_MIGRATION.md) untuk pemetaan endpoint dan detail migrasi.
